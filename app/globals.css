@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --color-night: #1a1a2e;
+  --color-night-soft: #252542;
+  --color-red: #e63946;
+  --color-red-dark: #c72834;
+  --color-light: #f1f1f1;
+  --color-white: #ffffff;
+  --color-ink: #171721;
+  --color-muted: #5b6170;
+  --color-line: #d8dce5;
+  --color-panel: #ffffff;
+}
+
+@theme inline {
+  --color-night: var(--color-night);
+  --color-night-soft: var(--color-night-soft);
+  --color-red: var(--color-red);
+  --color-red-dark: var(--color-red-dark);
+  --color-light: var(--color-light);
+  --color-white: var(--color-white);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --color-panel: var(--color-panel);
+  --font-display: var(--font-barlow);
+  --font-sans: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-light);
+  color: var(--color-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.input-field {
+  min-height: 3rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-white);
+  padding-inline: 1rem;
+  color: var(--color-ink);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input-field::placeholder {
+  color: color-mix(in srgb, var(--color-muted) 70%, white);
+}
+
+.input-field:focus {
+  border-color: var(--color-red);
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
